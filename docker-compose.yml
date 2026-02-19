@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  receptionist:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/receptionist.db
+      - RESTAURANT_NAME=Gourmet Express
+      - WHISPER_MODEL=base
+      - TTS_SERVICE=edge-tts
+    restart: always

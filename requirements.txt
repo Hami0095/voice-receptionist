@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+pydantic-settings
+sqlalchemy
+faster-whisper
+edge-tts
+httpx
+python-multipart
+aiosqlite
+torch
+numpy
+scipy
