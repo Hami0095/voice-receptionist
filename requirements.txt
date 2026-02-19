@@ -1,3 +1,4 @@
+pyngrok
 fastapi
 uvicorn
 python-dotenv

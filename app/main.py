@@ -20,6 +20,16 @@ app = FastAPI(title="AI Restaurant Receptionist")
 async def startup_event():
     init_db()
     logger.info("Database initialized.")
+    
+    if settings.USE_NGROK:
+        from pyngrok import ngrok
+        if settings.NGROK_AUTH_TOKEN:
+            ngrok.set_auth_token(settings.NGROK_AUTH_TOKEN)
+        
+        public_url = ngrok.connect(8000).public_url
+        logger.info(f"Public URL: {public_url}")
+        os.environ["BASE_URL"] = public_url
+        print(f"\n🚀 LIVE DEMO READY! \n🔗 Public URL: {public_url}\n")
 
 @app.get("/")
 async def root():

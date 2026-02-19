@@ -14,5 +14,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:///./data/receptionist.db"
     WHISPER_MODEL: str = "base"
     TTS_SERVICE: str = "edge-tts"
+    NGROK_AUTH_TOKEN: Optional[str] = None
+    USE_NGROK: bool = False
 
 settings = Settings()

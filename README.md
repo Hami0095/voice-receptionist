@@ -32,23 +32,14 @@ ai-receptionist/
 ## Setup & Running
 
 ### 1. Configure Fonoster
-Ensure your Fonoster instance is running and configured to point its Voice Application webhook to your public URL (or local via ngrok).
+Ensure your Fonoster instance is running. With the `ngrok` branch, the system can automatically expose itself to the internet.
 
-### 2. Run with Docker
-```bash
-docker-compose up --build
-```
-
-### 3. Run Locally (without Docker)
-1. Install FFmpeg (required for audio processing).
-2. Create a virtual environment and install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Run the application:
-   ```bash
-   uvicorn app.main:app --reload
-   ```
+### 2. Live Demo with ngrok
+To make your server live automatically:
+1.  Add your [ngrok auth token](https://dashboard.ngrok.com/get-started/your-authtoken) to the `.env` file.
+2.  Set `USE_NGROK=true` in `.env`.
+3.  Run the app: `uvicorn app.main:app`.
+4.  Copy the **Public URL** printed in the console and paste it into Fonoster as your Voice App webhook.
 
 ## How it works
 1. **Incoming Call**: Fonoster hits `/voice/webhook`.
